@@ -22,6 +22,7 @@ import postformat
 import scheduler
 import sender
 import sources
+import addshow
 from config import ADMIN_IDS, BOT_TOKEN, LANGS, OTTS, VERSION
 
 logging.basicConfig(
@@ -687,7 +688,8 @@ async def main():
     await db.init()
     bot = Bot(BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
-    dp.include_router(admin)
+    dp.include_router(addshow.router)
+	dp.include_router(admin)
     dp.include_router(user)
     await bot.delete_webhook(drop_pending_updates=True)
     scheduler.spawn(scheduler.run())
